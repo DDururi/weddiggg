@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<title>공문서 작성 앱 - 계획서 작성</title>
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Gothic:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--plum9:#52435F;--plum7:#6B5A7B;--yel4:#F9CD5F;--cor4:#F47F7F;--lav2:#D9CFE6;--lav05:#F6F3FA;--tx:#1E1A24;--tx2:#6D6578;--cream:#F5EEEA}
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1440px;height:900px;background:linear-gradient(135deg,#E3B9BA 0 22%,var(--cream) 22% 78%,#E3B9BA 78%);font-family:'Nanum Gothic','Malgun Gothic',sans-serif;color:var(--tx);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.app{width:1360px;height:820px;border-radius:32px;border:2px solid var(--lav2);background:#fff;display:flex;overflow:hidden;box-shadow:0 12px 40px rgba(82,67,95,.18)}
+.side{width:240px;background:var(--plum9);color:#fff;padding:28px 20px;display:flex;flex-direction:column;position:relative}
+.collapse{position:absolute;right:12px;top:28px;width:28px;height:28px;border-radius:50%;background:var(--plum7);display:flex;align-items:center;justify-content:center;font-size:12px}
+.ava{width:64px;height:64px;border-radius:50%;background:var(--cor4);margin:6px auto 10px;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:800;border:3px solid #fff3}
+.uname{text-align:center;font-weight:800;font-size:15px}.udept{text-align:center;font-size:12px;opacity:.7;margin-bottom:26px;margin-top:2px}
+.nav{display:flex;flex-direction:column;gap:6px}
+.nav div{height:44px;border-radius:999px;display:flex;align-items:center;gap:12px;padding:0 16px;font-size:15px;font-weight:700}
+.nav div.on{background:var(--plum7);color:var(--yel4)}
+.nav svg{width:22px;height:22px;flex:none}
+.sub{padding-left:50px!important;height:34px!important;font-size:13px!important;font-weight:400!important;opacity:.85}
+.sub.cur{color:var(--yel4);font-weight:800!important;opacity:1}
+.fav{margin-top:auto}.fav h4{font-size:12px;opacity:.7;margin:0 0 10px 6px;font-weight:700}
+.fav span{display:block;background:#ffffff1a;border-radius:999px;padding:8px 14px;font-size:13px;margin-bottom:6px}.fav span:before{content:"★ ";color:var(--yel4)}
+.logout{margin:14px 6px 0;font-size:13px;opacity:.8}
+.main{flex:1;padding:26px 28px;display:flex;flex-direction:column;min-width:0}
+.head{display:flex;justify-content:space-between;align-items:center}
+.crumb{font-size:13px;color:var(--tx2)}h1{font-size:26px;font-weight:800;margin-top:4px;display:flex;align-items:center;gap:12px}
+.chip{border-radius:999px;padding:4px 12px;font-size:12px;font-weight:700;background:#FFF1C2;color:#9A6B00}
+.btns{display:flex;gap:10px}
+.btn{height:46px;border-radius:14px;padding:0 20px;font:700 15px 'Nanum Gothic';border:1px solid var(--lav2);background:#fff;color:var(--plum9)}
+.btn.p{background:var(--cor4);border-color:var(--cor4);color:#fff}
+.cols{display:flex;gap:20px;margin-top:18px;flex:1;min-height:0}
+.form{width:500px;overflow:hidden;display:flex;flex-direction:column;gap:14px}
+.f label{display:block;font-size:13px;font-weight:800;margin-bottom:6px}.f label em{color:var(--cor4);font-style:normal}
+.in{height:44px;border:1px solid var(--lav2);border-radius:14px;padding:0 14px;display:flex;align-items:center;font-size:14px}
+.in.focus{border:2px solid var(--plum7);box-shadow:0 0 0 4px rgba(107,90,123,.2)}
+.two{display:flex;gap:12px}.two .f{flex:1}
+.ta{border:1px solid var(--lav2);border-radius:14px;overflow:hidden}
+.tool{background:var(--lav05);padding:8px 10px;display:flex;gap:8px;border-bottom:1px solid var(--lav2)}
+.tool span{border-radius:999px;background:#fff;border:1px solid var(--lav2);padding:3px 12px;font-size:12px;font-weight:700;color:var(--plum9)}
+.ta p{padding:12px 14px;font-size:13.5px;line-height:1.7}
+.law{background:var(--lav05);border-radius:999px;padding:4px 12px;font-size:12px;font-weight:700;color:var(--plum9);margin-left:auto}
+.prev{flex:1;background:var(--lav05);border-radius:24px;padding:22px;display:flex;justify-content:center;overflow:hidden;border:1px solid var(--lav2)}
+.paper{width:100%;max-width:440px;background:#fff;box-shadow:0 4px 16px rgba(82,67,95,.12);padding:34px 36px;font-size:12.5px;line-height:1.75}
+.paper .t{text-align:center;font-size:19px;font-weight:800;margin-bottom:18px}
+.paper .box{border:1px solid #333;text-align:center;padding:6px;font-weight:800;margin-bottom:14px}
+.paper b{font-weight:800}.paper .i1{padding-left:14px}.paper .i2{padding-left:28px;color:#333}
+.paper .note{margin-top:10px;font-size:11.500px;color:var(--tx2)}
+.ptag{position:absolute}
+</style></head><body>
+<div class="app">
+ <aside class="side">
+  <div class="collapse">◀</div>
+  <div class="ava">홍</div><div class="uname">홍길동 주무관</div><div class="udept">OO시청 · 기획예산과</div>
+  <div class="nav">
+   <div><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3 2 12h3v8h5v-5h4v5h5v-8h3z"/></svg>홈</div>
+   <div class="on"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 17.250V21h3.750L17.800 9.940l-3.750-3.750zM20.700 7.040a1 1 0 0 0 0-1.410l-2.340-2.340a1 1 0 0 0-1.410 0l-1.830 1.830 3.750 3.750z"/></svg>문서작성</div>
+   <div class="sub cur">· 계획서</div><div class="sub">· 결과보고서</div><div class="sub">· 기안용 공문</div><div class="sub">· 보도자료</div>
+   <div><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 5v5.400l4 2.400-.8 1.300L11 13V7z"/></svg>최근문서</div>
+   <div><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.500 7 .8-5.200 4.800 1.400 7L12 17.600 5.800 21l1.400-7L2 9.300l7-.8z"/></svg>즐겨찾기</div>
+   <div><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 15h-2v-2h2zm1.500-6.200-.9.9c-.6.6-.6 1-.6 1.800h-2v-.5c0-1 .3-1.600.9-2.200l1.200-1.200a1.600 1.600 0 1 0-2.700-1.100H8.500a3.500 3.500 0 1 1 6 2.300z"/></svg>도움말</div>
+  </div>
+  <div class="fav"><h4>즐겨찾는 서식</h4><span>2026 업무 추진계획</span><span>행사 결과보고서</span><span>시행문(대외)</span></div>
+  <div class="logout">⎋ 설정 · 로그아웃</div>
+ </aside>
+ <section class="main">
+  <div class="head">
+   <div><div class="crumb">문서작성 › 계획서</div><h1>2027년 시민참여예산 추진계획 <span class="chip">● 작성중</span></h1></div>
+   <div class="btns"><button class="btn">임시저장</button><button class="btn p">HWPX 내보내기</button></div>
+  </div>
+  <div class="cols">
+   <div class="form">
+    <div class="f"><label>제목 <em>*</em></label><div class="in focus">2027년 시민참여예산 추진계획</div></div>
+    <div class="f"><label>목적 · 근거 <em>*</em> <span class="law" style="float:right">⚖ 법령 근거 삽입</span></label>
+     <div class="ta"><div class="tool"><span>□ 대제목</span><span>○ 항목</span><span>― 세부</span><span>※ 참고</span></div>
+      <p>시민이 직접 예산 편성 과정에 참여하는 제도를 운영하여 재정 민주주의를 실현하고자 함. 「지방재정법」 제39조에 따름.</p></div></div>
+    <div class="two"><div class="f"><label>추진 기간 <em>*</em></label><div class="in">2027. 1. 4. ~ 2027. 10. 31.</div></div>
+     <div class="f"><label>장소</label><div class="in">시청 대회의실 외</div></div></div>
+    <div class="f"><label>추진 내용 <em>*</em></label>
+     <div class="ta"><div class="tool"><span>□ 대제목</span><span>○ 항목</span><span>― 세부</span><span>※ 참고</span></div>
+      <p>□ 시민참여예산위원회 구성·운영<br>○ 위원 50명 공개 모집 및 위촉<br>― 분과별 월 1회 정기회의</p></div></div>
+    <div class="two"><div class="f"><label>소요 예산</label><div class="in">금 80,000천원</div></div>
+     <div class="f"><label>붙임</label><div class="in" style="color:var(--tx2)">+ 파일 추가</div></div></div>
+   </div>
+   <div class="prev"><div class="paper">
+     <div class="box">기획예산과</div>
+     <div class="t">2027년 시민참여예산 추진계획</div>
+     <p><b>1. 목적</b></p>
+     <p class="i1">○ 시민이 직접 예산 편성 과정에 참여하는 제도를 운영하여 재정 민주주의를 실현하고자 함.</p>
+     <p class="i1">○ 근거: 「지방재정법」 제39조</p>
+     <p style="margin-top:8px"><b>2. 추진 개요</b></p>
+     <p class="i1">○ 기간: 2027. 1. 4.(월) ~ 10. 31.(일)</p>
+     <p class="i1">○ 장소: 시청 대회의실 외</p>
+     <p style="margin-top:8px"><b>3. 추진 내용</b></p>
+     <p class="i1">□ 시민참여예산위원회 구성·운영</p>
+     <p class="i2">○ 위원 50명 공개 모집 및 위촉</p>
+     <p class="i2">― 분과별 월 1회 정기회의</p>
+     <p style="margin-top:8px"><b>4. 소요 예산</b>: 금 80,000천원</p>
+     <p class="note">※ 입력한 내용이 공문서 서식에 맞춰 실시간 반영됩니다.</p>
+   </div></div>
+  </div>
+ </section>
+</div>
+</body></html>

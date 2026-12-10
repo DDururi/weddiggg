@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<title>공문서 작성 앱 - 홈</title>
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Gothic:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--plum9:#52435F;--plum7:#6B5A7B;--yel4:#F9CD5F;--yel2:#FCE7A8;--cor4:#F47F7F;--cor1:#FCE0E0;--lav2:#D9CFE6;--lav05:#F6F3FA;--tx:#1E1A24;--tx2:#6D6578;--cream:#F5EEEA}
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1440px;height:900px;background:linear-gradient(135deg,#E3B9BA 0 22%,var(--cream) 22% 78%,#E3B9BA 78%);font-family:'Nanum Gothic','Malgun Gothic',sans-serif;color:var(--tx);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.app{width:1360px;height:820px;border-radius:32px;border:2px solid var(--lav2);background:#fff;display:flex;overflow:hidden;box-shadow:0 12px 40px rgba(82,67,95,.18)}
+.side{width:240px;background:var(--plum9);color:#fff;padding:28px 20px;display:flex;flex-direction:column;position:relative}
+.collapse{position:absolute;right:-1px;top:28px;width:28px;height:28px;border-radius:50%;background:var(--plum7);display:flex;align-items:center;justify-content:center;font-size:12px;right:12px}
+.ava{width:64px;height:64px;border-radius:50%;background:var(--cor4);margin:6px auto 10px;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:800;border:3px solid #fff3}
+.uname{text-align:center;font-weight:800;font-size:15px}.udept{text-align:center;font-size:12px;opacity:.7;margin-bottom:26px;margin-top:2px}
+.nav{display:flex;flex-direction:column;gap:6px}
+.nav div{height:44px;border-radius:999px;display:flex;align-items:center;gap:12px;padding:0 16px;font-size:15px;font-weight:700}
+.nav div.on{background:var(--plum7);color:var(--yel4)}
+.nav svg{width:22px;height:22px;flex:none}
+.sub{padding-left:50px!important;height:34px!important;font-size:13px!important;font-weight:400!important;opacity:.85}
+.fav{margin-top:auto}
+.fav h4{font-size:12px;opacity:.7;margin:0 0 10px 6px;font-weight:700}
+.fav span{display:block;background:#ffffff1a;border-radius:999px;padding:8px 14px;font-size:13px;margin-bottom:6px}
+.fav span:before{content:"★ ";color:var(--yel4)}
+.logout{display:flex;gap:10px;align-items:center;margin:14px 6px 0;font-size:13px;opacity:.8}
+.main{flex:1;padding:30px 32px;overflow:hidden}
+.top{display:flex;justify-content:space-between;align-items:flex-start}
+h1{font-size:28px;font-weight:800}.date{font-size:14px;color:var(--tx2);margin-top:6px}
+.bell{width:44px;height:44px;border-radius:50%;background:var(--lav05);display:flex;align-items:center;justify-content:center}
+.banner{margin-top:20px;background:var(--cor4);border-radius:24px;height:112px;padding:0 28px;display:flex;align-items:center;justify-content:space-between;color:#fff}
+.banner b{font-size:22px;font-weight:800}.banner p{font-size:14px;margin-top:6px;opacity:.95}
+.banner button{background:var(--plum9);color:#fff;border:0;border-radius:14px;height:44px;padding:0 20px;font:700 15px 'Nanum Gothic';margin-top:12px}
+.docs{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:22px}
+.card{border-radius:20px;padding:18px;height:150px;box-shadow:0 4px 16px rgba(82,67,95,.08);border:1px solid var(--lav2);position:relative}
+.card .ic{width:52px;height:52px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+.card .ic svg{width:28px;height:28px}
+.card b{font-size:18px;font-weight:800;display:block}.card small{font-size:13px;color:var(--tx2);display:block;margin-top:4px}
+h2{font-size:20px;font-weight:800;margin:24px 0 12px;display:flex;justify-content:space-between}
+h2 a{font-size:13px;color:var(--plum7);font-weight:700}
+table{width:100%;border-collapse:separate;border-spacing:0;border:1px solid var(--lav2);border-radius:20px;overflow:hidden;font-size:14px;box-shadow:0 4px 16px rgba(82,67,95,.08)}
+th{background:var(--lav05);text-align:left;padding:11px 16px;font-size:13px}
+td{padding:0 16px;height:50px;border-top:1px solid var(--lav2)}
+.chip{display:inline-block;border-radius:999px;padding:4px 12px;font-size:12px;font-weight:700}
+.badge{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:5px 12px;font-size:12px;font-weight:700}
+.badge:before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.b1{background:#FFF1C2;color:#9A6B00}.b2{background:#DDF3E9;color:#1F7A55}.b3{background:#FFE0E0;color:#C93A3A}
+.dc{display:inline-flex;align-items:center;gap:10px;font-weight:700}
+.dc i{width:10px;height:10px;border-radius:3px;display:inline-block}
+.right{width:340px;background:var(--yel4);border-radius:24px;margin:16px 16px 16px 0;padding:24px;display:flex;flex-direction:column;gap:16px}
+.right h3{font-size:20px;font-weight:800}
+.wcard{background:#fff;border-radius:20px;padding:18px;box-shadow:0 4px 16px rgba(82,67,95,.1)}
+.wcard h4{font-size:15px;font-weight:800;margin-bottom:12px}
+.search{display:flex;align-items:center;height:44px;border:1px solid var(--lav2);border-radius:999px;padding:0 6px 0 16px;font-size:13px;color:var(--tx2);justify-content:space-between}
+.search button{background:var(--cor4);color:#fff;border:0;border-radius:999px;height:32px;padding:0 14px;font:700 13px 'Nanum Gothic'}
+.res{border-top:1px solid var(--lav2);padding:10px 0;font-size:13px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.res:first-of-type{margin-top:12px}
+.res b{display:block;font-size:13px}.res span{color:var(--tx2);font-size:12px}
+.ins{background:var(--lav05);border-radius:999px;padding:5px 10px;font-size:12px;font-weight:700;color:var(--plum9);white-space:nowrap}
+.bar{height:8px;border-radius:999px;background:#F3E7B8;overflow:hidden;margin:8px 0 12px}.bar i{display:block;height:100%;background:var(--plum7);border-radius:999px}
+.row{display:flex;justify-content:space-between;font-size:13px;font-weight:700}
+.stats{display:flex;gap:8px;margin-top:4px}
+</style></head><body>
+<div class="app">
+ <aside class="side">
+  <div class="collapse">◀</div>
+  <div class="ava">홍</div><div class="uname">홍길동 주무관</div><div class="udept">OO시청 · 기획예산과</div>
+  <div class="nav">
+   <div class="on"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3 2 12h3v8h5v-5h4v5h5v-8h3z"/></svg>홈</div>
+   <div><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 17.25V21h3.75L17.8 9.94l-3.75-3.75zM20.7 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75z"/></svg>문서작성</div>
+   <div class="sub">· 계획서</div><div class="sub">· 결과보고서</div><div class="sub">· 기안용 공문</div><div class="sub">· 보도자료</div>
+   <div><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 5v5.4l4 2.4-.8 1.3L11 13V7z"/></svg>최근문서</div>
+   <div><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.5 7 .8-5.2 4.8 1.4 7L12 17.600 5.800 21l1.400-7L2 9.300l7-.8z"/></svg>즐겨찾기</div>
+   <div><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 15h-2v-2h2zm1.500-6.200-.9.9c-.6.6-.6 1-.6 1.800h-2v-.5c0-1 .3-1.600.9-2.200l1.200-1.200a1.600 1.600 0 1 0-2.700-1.100H8.500a3.500 3.500 0 1 1 6 2.300z"/></svg>도움말</div>
+  </div>
+  <div class="fav"><h4>즐겨찾는 서식</h4><span>2026 업무 추진계획</span><span>행사 결과보고서</span><span>시행문(대외)</span></div>
+  <div class="logout">⎋ 설정 · 로그아웃</div>
+ </aside>
+
+ <section class="main">
+  <div class="top"><div><h1>홍길동 주무관님, 안녕하세요!</h1><div class="date">2026. 12. 10. 목요일</div></div><div class="bell"><svg width="22" height="22" viewBox="0 0 24 24" fill="#52435F"><path d="M12 22a2.500 2.500 0 0 0 2.400-2h-4.800A2.500 2.500 0 0 0 12 22zm7-6v-5a7 7 0 0 0-5-6.700V4a2 2 0 0 0-4 0v.3A7 7 0 0 0 5 11v5l-2 2v1h18v-1z"/></svg></div></div>
+  <div class="banner"><div><b>이번 주 마감 문서 2건이 있습니다</b><p>작성 중인 문서 3건 · 이어서 작성해 보세요.</p><button>이어서 작성하기</button></div>
+   <svg width="130" height="90" viewBox="0 0 130 90"><rect x="30" y="14" width="64" height="72" rx="8" fill="#fff" transform="rotate(-6 62 50)"/><rect x="40" y="10" width="64" height="72" rx="8" fill="#FCE0E0"/><rect x="50" y="24" width="40" height="6" rx="3" fill="#F47F7F"/><rect x="50" y="38" width="30" height="6" rx="3" fill="#DDAAAA"/><circle cx="96" cy="66" r="18" fill="#F9CD5F"/><path d="m87 66 6 6 11-12" stroke="#52435F" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+
+  <div class="docs">
+   <div class="card" style="background:#FCE7A8"><div class="ic"><svg viewBox="0 0 24 24" fill="#E0A800"><path d="M9 2h6a1 1 0 0 1 1 1v1h3a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h3V3a1 1 0 0 1 1-1zm-1 9v2h8v-2zm0 4v2h5v-2z"/></svg></div><b>계획서</b><small>사업·행사 추진 계획</small></div>
+   <div class="card" style="background:#DCEFE6"><div class="ic"><svg viewBox="0 0 24 24" fill="#3AA37A"><path d="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm3 9v6h2v-6zm4-4v10h2V8zm4 6v4h2v-4z"/></svg></div><b>결과보고서</b><small>추진 결과·예산 집행</small></div>
+   <div class="card" style="background:#E5DDF2"><div class="ic"><svg viewBox="0 0 24 24" fill="#6B5A7B"><path d="M3 5h18a1 1 0 0 1 1 1v.5l-10 6.500L2 6.500V6a1 1 0 0 1 1-1zm19 4v9a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V9l10 6.500z"/></svg></div><b>기안용 공문</b><small>기안문·시행문</small></div>
+   <div class="card" style="background:#FCE0E0"><div class="ic"><svg viewBox="0 0 24 24" fill="#E85D5D"><path d="M3 10v4a1 1 0 0 0 1 1h2l5 4V5L6 9H4a1 1 0 0 0-1 1zm13.500 2a4.500 4.500 0 0 0-2.500-4v8a4.500 4.500 0 0 0 2.500-4zM14 3.200v2.100a7 7 0 0 1 0 13.400v2.100a9 9 0 0 0 0-17.600z"/></svg></div><b>보도자료</b><small>시정 홍보·행사 알림</small></div>
+  </div>
+
+  <h2>최근·진행 중 문서 <a>더 보기 ›</a></h2>
+  <table>
+   <tr><th>문서명</th><th>종류</th><th>상태</th><th>최종 수정일</th><th></th></tr>
+   <tr><td><span class="dc"><i style="background:#E0A800"></i>2027년 시민참여예산 추진계획</span></td><td><span class="chip" style="background:#FCE7A8">계획서</span></td><td><span class="badge b3">마감임박</span></td><td>2026. 12. 10.</td><td>⋯</td></tr>
+   <tr><td><span class="dc"><i style="background:#3AA37A"></i>송년 시민음악회 결과보고</span></td><td><span class="chip" style="background:#DCEFE6">결과보고서</span></td><td><span class="badge b1">작성중</span></td><td>2026. 12. 09.</td><td>⋯</td></tr>
+   <tr><td><span class="dc"><i style="background:#6B5A7B"></i>청사 시설 점검 협조 요청</span></td><td><span class="chip" style="background:#E5DDF2">기안용 공문</span></td><td><span class="badge b2">완료</span></td><td>2026. 12. 08.</td><td>⋯</td></tr>
+  </table>
+ </section>
+
+ <aside class="right">
+  <h3>업무 도우미</h3>
+  <div class="wcard"><h4>법령·조례 근거 검색</h4>
+   <div class="search">보조금 관리 <button>검색</button></div>
+   <div class="res"><div><b>지방재정법 제17조</b><span>보조금의 지출 제한</span></div><div class="ins">문서에 삽입</div></div>
+   <div class="res"><div><b>OO시 보조금 관리 조례 제5조</b><span>보조금 교부 신청</span></div><div class="ins">문서에 삽입</div></div>
+   <div class="res"><div><b>보조금 관리에 관한 법률 제9조</b><span>보조금 교부 결정</span></div><div class="ins">문서에 삽입</div></div>
+  </div>
+  <div class="wcard"><h4>이번 달 진행 현황</h4>
+   <div class="row"><span>작성 완료율</span><span>67%</span></div><div class="bar"><i style="width:67%"></i></div>
+   <div class="stats"><span class="badge b1">작성중 3</span><span class="badge b2">완료 6</span><span class="badge b3">임박 2</span></div>
+  </div>
+ </aside>
+</div>
+</body></html>
